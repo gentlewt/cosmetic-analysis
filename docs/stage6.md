@@ -1,0 +1,4 @@
+# 6단계 · 용량 통합과 사진
+관리자 서버에서만 service_settings의 skinbalance_stage6_volume_groups_v1 배열을 읽어 fromTables의 volumeGroups로 제공한다. 원본 제품과 버전별 루틴, 리뷰, 전성분은 유지한다. 이름 끝의 ml·g 표기만 제거한다. 전성분 원문 순서, 브랜드, 승인 상태와 이름을 현재 자료에서 다시 대조한다. 필터와 검색 적용 후 페이지를 나누기 전에 같은 그룹을 하나로 표시한다. 카드의 versions로 용량을 선택하고 상세·저장은 해당 버전 ID를 사용한다. 입력 자료의 sourceComplete는 서버가 검증한다. 검색·추천에 미승인 제품을 추가하지 않는다.
+관리자 검토용 사진은 skinbalance_stage6_photo_registry_v2_ 접두어의 JSON 배열을 합쳐 사용한다. version은 제품 버전, sha256은 보관 파일 해시, url은 수집 출처, state는 상품 대조 상태다. matched는 판매 페이지의 상품명·브랜드와 대표 파일명을 자동 대조한 결과이며 사용 허가를 의미하지 않는다. multiple은 여러 제품, bundle은 기획, name_review는 이름 확인 필요, unverified는 현재 대표 사진으로 확인되지 않은 후보이다.
+비공개 작업본에서는 privatePhotos(records, assets)로 파일 경로를 연결한다. assets는 보관 파일의 실제 해시를 검증한 뒤 구성한 Map이다. fromTables의 images에 전달한다. 다른 용량 사진을 사용할 때 imageSourceVersion으로 원래 버전을 구분한다. 운영용 images에는 별도 허가된 자산만 전달한다. 관리자용 레지스트리나 원본 이미지를 클라이언트 번들에 포함하지 않는다.

@@ -1,3 +1,4 @@
+import {volumes,collapse} from './volumes.mjs'
 import {analyze} from '../analysis/routine.mjs'
 const norm=s=>String(s??'').normalize('NFKC').toLowerCase().replace(/\s+/gu,'')
 const uniq=a=>[...new Set(a)]
@@ -16,7 +17,8 @@ export function box(ids,id,remove=false){
 }
 
 // Input is a server-side catalog projection, never raw admin notes.
-export function catalog(rows,dictionary=[]){
+export function catalog(rows,dictionary=[],groups=[]){
+ const visible=volumes(rows.filter(publicRow),groups)
  const names=new Map(),byId=new Map()
  for(const d of dictionary.filter(d=>d.approved===true&&valid(d.id))){
   for(const n of [d.standard_name_ko,d.standard_name_en,d.inci_name,...(d.aliases??[])].map(norm).filter(Boolean)){
@@ -25,7 +27,7 @@ export function catalog(rows,dictionary=[]){
   }
  }
  function resolve(name){return [...(names.get(norm(name))??[])]}
- for(const p of rows.filter(publicRow)){
+ for(const p of visible.rows){
   if(!valid(p.id)||byId.has(p.id))throw Error('Duplicate or missing product version')
   const ingredients=p.ingredients??[]
   const ids=new Set(ingredients.map(i=>i.id).filter(valid))
@@ -46,7 +48,7 @@ export function catalog(rows,dictionary=[]){
    const a=assessments.get(p.id)
    const status=p.approved===true&&a?.id===p.id&&a.publicationEligible===true?a.status:'undetermined'
    const card={id:p.id,name:p.product_name,brand:p.brand_name,category:p.category,
-    image:p.image||null,volume:p.volume??null,label:p.approved===true?'':'임시 등록 · 검증 필요',
+    image:p.image||null,imageSourceVersion:p.imageSourceVersion??p.id,volume:p.volume??null,label:p.approved===true?'':'임시 등록 · 검증 필요',
     tags:tags.slice(0,5),more:Math.max(0,tags.length-5),status}
    const entry={card,score,pop:Number.isFinite(p.popularity)?p.popularity:-Infinity}
    if(exclude.length&&!complete)unknown.push(entry)
@@ -55,12 +57,14 @@ export function catalog(rows,dictionary=[]){
   const slice=list=>{
    list.sort((a,b)=>(sort==='popularity'?b.pop-a.pop:sort==='fit'?Number(b.card.status==='fit')-Number(a.card.status==='fit'):0)||
     b.score-a.score||a.card.id.localeCompare(b.card.id))
-   return list.slice(20*(page-1),20*page).map(x=>x.card)
+   const grouped=collapse(list,visible.family)
+   return {count:grouped.length,cards:grouped.slice(20*(page-1),20*page).map(x=>x.card)}
   }
-  return {results:slice(hits),total:hits.length,unconfirmed:slice(unknown),unknownCount:unknown.length,
-   more:hits.length>20*page,moreUnknown:unknown.length>20*page,ambiguous:aliases.length>1?aliases:[]}
+  const h=slice(hits),u=slice(unknown)
+  return {results:h.cards,total:h.count,unconfirmed:u.cards,unknownCount:u.count,
+   more:h.count>20*page,moreUnknown:u.count>20*page,ambiguous:aliases.length>1?aliases:[]}
  }
- return {resolve,search,get:id=>byId.get(id)?.p}
+ return {resolve,search,family:visible.family,get:id=>byId.get(id)?.p}
 }
 
 // Rules and claims must be evaluated for this exact routine and exposure.
@@ -107,12 +111,20 @@ function qualifies(a,goals){
 export function recommend(index,assessments,goals,routine=[],bundles=[]){
  const selected=uniq(goals)
  const first=(a,b)=>Number(routine.includes(b))-Number(routine.includes(a))
- const singles=[...assessments].filter(([id,a])=>index.get(id)?.approved===true&&id===a.id&&qualifies(a,selected)).map(([id])=>id).sort(first)
+ const matches=[...assessments].filter(([id,a])=>index.get(id)?.approved===true&&id===a.id&&qualifies(a,selected)).map(([id])=>id).sort(first)
+ const families=new Set()
+ const singles=matches.filter(id=>{
+  const key=index.family(id)
+  if(families.has(key))return false
+  families.add(key);return true
+ })
  const combinations=[],seen=new Set()
  if(singles.length<4&&selected.length>1)for(const input of bundles){
   const ids=uniq(input.items.map(p=>p.id))
-  if(!selected.every(g=>input.profile.goals.includes(g))||ids.length<2||ids.some(id=>index.get(id)?.approved!==true||singles.includes(id)))continue
-  const key=JSON.stringify([...ids].sort())
+  if(!selected.every(g=>input.profile.goals.includes(g))||ids.length<2||ids.some(id=>index.get(id)?.approved!==true||families.has(index.family(id))))continue
+  const keys=uniq(ids.map(index.family))
+  if(keys.length!==ids.length)continue
+  const key=JSON.stringify(keys.sort())
   if(seen.has(key))continue
   const results=ids.map(id=>evaluate(input,id))
   const covers=(a,g)=>qualifies(a,[g])
@@ -127,7 +139,7 @@ export function recommend(index,assessments,goals,routine=[],bundles=[]){
 
 // Approval lists are supplied by the server, never inferred from raw DB rows.
 export function fromTables({products,versions,lines,ingredients,ingredientVersions,aliases},
- {approvedProducts=[],temporaryProducts=[],approvedIngredients=[]}={}){
+ {approvedProducts=[],temporaryProducts=[],approvedIngredients=[],volumeGroups=[],images=new Map()}={}){
  const product=new Map(products.map(p=>[p.id,p]))
  const ingredient=new Map(ingredients.map(i=>[i.id,i]))
  const allowed=new Set(approvedIngredients),published=new Set(approvedProducts),temporary=new Set(temporaryProducts)
@@ -145,10 +157,10 @@ export function fromTables({products,versions,lines,ingredients,ingredientVersio
  const rows=versions.filter(v=>product.has(v.product_id)&&v.verification_status!=='draft').map(v=>{
   const p=product.get(v.product_id)
   const list=(byVersion.get(v.id)??[]).slice().sort((a,b)=>a.ingredient_order-b.ingredient_order)
-  return {id:v.id,product_id:p.id,brand_name:p.brand_name,product_name:p.product_name,category:p.category,
+  return {id:v.id,image:images.get(v.id)??null,product_id:p.id,brand_name:p.brand_name,product_name:p.product_name,category:p.category,
    approved:published.has(v.id)&&!!v.approved_at,temporary:temporary.has(v.id),
    sourceComplete:v.sourceComplete===true&&valid(v.original_ingredient_text),
    ingredients:list.map(i=>({id:i.ingredient_id,raw_name:i.raw_name}))}
  })
- return catalog(rows,dictionary)
+ return catalog(rows,dictionary,volumeGroups)
 }
