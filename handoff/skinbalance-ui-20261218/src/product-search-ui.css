@@ -1,0 +1,111 @@
+.search-panel-reference .search-input-shell{display:flex;align-items:center;flex:1;min-width:0;gap:8px;padding:0 11px;border:1px solid #e5dff1;background:#f7f5fb;border-radius:12px}
+.search-input-shell>span{display:inline-flex;color:#5c4e78}.search-input-shell .sb-icon{width:19px;height:19px}
+.search-input-shell .search{flex:1;padding:12px 0;background:transparent;border:0;outline-offset:1px;min-width:0}
+.search-input-shell:focus-within{border-color:#8870bf}
+#search-clear{padding:3px 6px;font-size:23px;line-height:1;background:transparent;border:0;color:#514565}
+.search-quick-controls{display:flex;align-items:flex-start;justify-content:space-between;gap:7px;margin-top:12px}
+.search-quick-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.search-quick-tabs button{border:1px solid #ebe4f6;border-radius:999px;background:#f6f2fb;color:#4f4268;font-size:13px;font-weight:650;padding:7px 13px;min-height:37px}
+.search-quick-tabs button[aria-pressed="true"]{background:#6342a7;border-color:#6342a7;color:#fff}
+#search-filter-toggle{flex:none;white-space:nowrap}
+#search-filter-toggle[aria-expanded="true"]{background:#eee6f9;color:#4e327f}
+.search-panel-reference [hidden],.search-results-heading [hidden]{display:none!important}
+.search-profile-banner{display:grid;grid-template-columns:25px minmax(0,1fr) auto;align-items:start;gap:10px;background:#f0e9fa;color:#42286d;border:1px solid #e7dcf6;border-radius:12px;padding:12px 14px;margin:12px 0 16px}
+.search-profile-banner strong{font-size:15px}.search-profile-banner p{font-size:13px;margin:3px 0;color:#463963}.search-profile-banner small{display:block;font-size:11px;color:#5a4d6f}.banner-sparkle{font-size:21px;line-height:1.25;color:#6442ab}
+.search-profile-banner a{font-size:12px;text-decoration:underline;text-underline-offset:3px;white-space:nowrap;padding-top:3px}
+.search-product-grid{gap:11px}
+.search-product-grid>.result-card{grid-template-columns:132px minmax(0,1fr) minmax(160px,24%);column-gap:15px;row-gap:7px;align-items:start;padding:14px;border:1px solid #e7e0f0;border-radius:13px}
+.search-product-grid>.result-card .product-art{height:auto;aspect-ratio:1;min-height:100px;border-radius:9px}
+.search-product-grid>.result-card .product-art.retailer-photo-tile{min-height:106px;font-size:11px}
+.search-product-grid>.result-card .product-info{padding:1px 0}
+.search-product-grid>.result-card .product-actions{grid-column:2/-1}
+.search-product-grid>.result-card .search-card-facts{align-self:stretch;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:5px;margin:0;background:none;border-left:1px solid #ebe5f3;border-radius:0;padding:0 0 0 12px}
+.search-fit-badge{align-self:flex-start;padding:4px 8px;border-radius:999px;font-size:11px;font-weight:700;line-height:1.35;background:#f1edf7;color:#46365e}
+.search-fit-badge[data-state=match]{background:#e7f4eb;color:#235741}
+.search-card-facts p{margin:0;color:#554b65;font-size:12px;overflow-wrap:anywhere}.search-routine-fact{padding-top:2px}
+.search-detail-link{margin:4px 0 0 auto;white-space:nowrap;color:#57368e}
+.search-results-heading{margin-top:16px}.search-product-grid .catalog-result-count{margin:0 0 4px;font-size:13px;color:#5d516f}
+.search-empty-recent{margin:0;padding:17px;border:1px dashed #d8c9eb;border-radius:12px;background:#fbf8ff;color:#534669;font-size:14px}
+.search-browse-all,#catalog-more{justify-self:center;margin:5px 0 9px}
+@media(max-width:760px){
+ .search-profile-banner{grid-template-columns:22px minmax(0,1fr);column-gap:7px;row-gap:2px;padding:10px}
+ .search-profile-banner a{grid-column:2;padding-top:4px}
+ .search-panel-reference{padding:11px}
+ .search-quick-tabs{gap:4px}.search-quick-tabs button{padding:6px 9px;font-size:12px}
+ .search-product-grid>.result-card{grid-template-columns:86px minmax(0,1fr);gap:7px 10px;padding:10px}
+ .search-product-grid>.result-card .product-art{min-height:78px}
+ .search-product-grid>.result-card .product-art.retailer-photo-tile{min-height:84px;font-size:10px}
+ .search-product-grid>.result-card .search-card-facts{grid-column:2;grid-row:auto;gap:5px;border-left:0;padding:0}
+ .search-product-grid>.result-card .result-photo{grid-row:span 2}
+ .search-product-grid>.result-card .product-actions{grid-column:1/-1}
+ .search-detail-link{margin:1px 0 0 auto}
+ .search-results-heading>div{flex-wrap:wrap}
+}
+.search-product-grid>.result-card:last-child:nth-child(odd) .product-art{height:auto}
+.search-product-grid .ingredient-link{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+.search-product-grid .ingredient-entry{max-width:100%}
+.search-product-grid .function-ingredient-preview{gap:4px}
+.search-product-grid .function-ingredient-preview .ingredient-link{font-size:13px;line-height:1.35}
+@media(max-width:760px){
+ .search-product-grid .function-ingredient-preview .ingredient-link{font-size:12px}
+ .search-product-grid .function-ingredient-preview .function-tag{font-size:10px}
+ .search-product-grid>.result-card .product-art.retailer-photo-tile,
+ .search-product-grid>.result-card:last-child:nth-child(odd) .product-art.retailer-photo-tile{aspect-ratio:auto;min-height:108px;padding:5px;gap:4px}
+ .search-product-grid .result-card .retailer-photo-note small{font-size:9px}
+}
+
+/* Main search entry: scoped to the product search/compare screen. */
+.search-panel-reference #product-search-form{
+ display:grid;gap:10px;max-width:880px;margin:0 auto 18px;padding:12px 0 4px
+}
+.search-panel-reference .product-search-label{
+ justify-self:start;color:#332650;font-size:20px;font-weight:800;line-height:1.3
+}
+.search-panel-reference .product-search-bar{gap:10px}
+.search-panel-reference .search-input-shell{
+ min-height:66px;gap:12px;padding:0 17px;border:2px solid #8572af;
+ border-radius:14px;background:#fff;box-shadow:0 3px 12px #45346e12
+}
+.search-panel-reference .search-input-shell:focus-within{
+ border-color:#5b3da4;box-shadow:0 0 0 3px #7454b82c
+}
+.search-panel-reference .search-input-shell .sb-icon{width:23px;height:23px}
+.search-panel-reference .search-input-shell .search{
+ width:100%;min-height:60px;font-size:20px;line-height:1.35;color:#231834
+}
+.search-panel-reference .search-input-shell .search::placeholder{color:#655b76;opacity:1}
+.search-panel-reference .search-input-shell .search:focus{outline:none;box-shadow:none}
+.search-panel-reference .product-search-bar>button{
+ min-width:104px;padding:0 18px;border-radius:14px;font-size:17px;font-weight:800
+}
+.search-panel-reference #search-clear{flex:none;min-width:36px;min-height:44px}
+@media(max-width:760px){
+ .search-panel-reference #product-search-form{padding:5px 0 2px;margin-bottom:12px;gap:8px}
+ .search-panel-reference .product-search-label{font-size:17px}
+ .search-panel-reference .product-search-bar{gap:7px}
+ .search-panel-reference .search-input-shell{min-height:56px;padding:0 9px;gap:6px;border-radius:11px}
+ .search-panel-reference .search-input-shell .sb-icon{width:18px;height:18px}
+ .search-panel-reference .search-input-shell .search{min-height:52px;font-size:16px}
+ .search-panel-reference .product-search-bar>button{min-width:54px;padding:0 9px;border-radius:11px;font-size:15px}
+}
+
+/* Desktop comparison tray is a right rail; narrow screens keep the original tray. */
+@media(min-width:1100px){
+ .product-comparison-layout{
+  display:grid;grid-template-columns:minmax(0,1fr) clamp(220px,19vw,256px);
+  grid-template-areas:"results tray";gap:16px;align-items:start;margin-top:12px
+ }
+ .product-comparison-main{grid-area:results;min-width:0}
+ .product-comparison-layout>.compare-tray{
+  grid-area:tray;position:sticky;top:12px;margin:0;padding:13px
+ }
+ .product-comparison-layout .tray-body,
+ .product-comparison-layout .tray-slots{grid-template-columns:minmax(0,1fr);gap:8px}
+ .product-comparison-layout .tray-slot{min-height:56px}
+ .product-comparison-layout .tray-slot a{
+  min-height:54px;padding:7px 25px 7px 7px;flex-direction:row;text-align:left;gap:8px
+ }
+ .product-comparison-layout .tray-slot .product-art{flex:none}
+ .product-comparison-layout #run-compare{width:100%;min-height:44px;margin-top:3px}
+ .product-comparison-layout .search-profile-banner{margin-top:0}
+}

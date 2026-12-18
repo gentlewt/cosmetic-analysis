@@ -1,0 +1,114 @@
+/* 05.png dashboard; scoped so existing catalog and account screens stay unchanged. */
+.dashboard-shell-05{background:#f9f8fd}
+
+
+
+
+
+
+
+
+
+.dashboard-shell-05 main{background:radial-gradient(ellipse at 82% 0%,#e5defb 0,transparent 43%),linear-gradient(155deg,#f3f1fd,#f6f5fe)}
+
+.dashboard-shell-05 #status:empty{display:none}
+.dashboard-05{--dash-text:#201d38;--dash-line:#e8e3f5;--dash-radius:21px;color:var(--dash-text)}
+.dashboard-05-top{position:relative;isolation:isolate;margin-bottom:19px;overflow:clip}
+.dashboard-05-top .sb-art{top:-37px;right:calc(-1 * clamp(18px,3.2vw,50px));width:min(48%,555px);height:auto;aspect-ratio:546 / 215;z-index:1;mask-image:linear-gradient(90deg,transparent 1%,#000 20%);opacity:.94}
+
+
+
+.dashboard-05 .panel{border:1px solid var(--dash-line);border-radius:var(--dash-radius);background:#fffdfd;box-shadow:0 2px 7px #5330a006}
+.dashboard-05 .profile-strip{position:relative;min-height:106px;border-radius:var(--dash-radius)!important;padding:15px 21px;background:#ffffff86;align-items:flex-end}
+.dashboard-05 .profile-strip>*{position:relative;z-index:2}
+.dashboard-05 .profile-strip h2,.dashboard-05 .split-card-title h2{font-size:19px}
+.dashboard-05 .profile-badges{gap:8px;margin:6px 0}
+.dashboard-05 .profile-badges span{font-size:13px;background:#d8eef7;color:#175970;padding:5px 13px}
+.dashboard-05 .profile-badges span+span{background:#e7e4f1;color:#403752}
+.dashboard-05 .overview{padding:17px 21px 13px;margin-bottom:13px}
+.dashboard-05 .version-label{margin:5px 0;color:#6a5a82}
+.dashboard-05 .routine-halves{gap:0;background:linear-gradient(115deg,#f9f8fe,#f5f3fb);border-radius:17px;padding:6px 0;margin:9px 0 0}
+.dashboard-05 .routine-half,.dashboard-05 .routine-half.evening{padding:6px 11px;background:transparent;border:0;border-radius:0;min-width:0}
+.dashboard-05 .routine-half.evening{border-left:1px solid #dcd3ef}
+.dashboard-05 .routine-half h3,.dashboard-05 .routine-half.evening h3{background:transparent;justify-content:flex-start;padding:5px;color:#1e1a37;font-size:17px;gap:7px}
+.dashboard-05 .routine-half h3 .sb-icon{width:23px;height:23px;color:#bd7417}
+.dashboard-05 .routine-half.evening h3 .sb-icon{color:#7651c1}
+.dashboard-05 .routine-half h3 small{background:#e7e4fa;font-size:11px;color:#27213e}
+.dashboard-05 .routine-thumbs .product-art:not(.placeholder){height:104px;max-height:104px;background:transparent}
+.dashboard-05 .routine-thumbs .product-art img{object-fit:contain;mix-blend-mode:multiply}
+.dashboard-05 .analysis-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.dashboard-05 .analysis-card{padding:15px 20px;min-width:0}
+.dashboard-05 .analysis-card.wide{grid-column:1/-1}
+.dashboard-05 .dash-card-heading{display:flex;align-items:center;gap:9px;margin-bottom:11px;flex-wrap:wrap}
+.dashboard-05 .dash-card-heading h2{display:flex;align-items:center;gap:5px;font-size:18px;margin:0}
+.dashboard-05 .card-num{margin:0;width:26px;height:26px;font-size:14px;background:linear-gradient(145deg,#986cf2,#6a42d8);flex:none}
+.dashboard-05 .dash-state{font-size:12px;font-weight:670;padding:4px 9px;border-radius:20px;background:#efedf6;color:#5f5177;white-space:nowrap}
+.dashboard-05 .dash-state[data-state=checked]{background:#e1f3eb;color:#246746}
+.dashboard-05 .analysis-surface{background:#f8f6fb;min-height:87px;align-items:center;gap:13px;padding:10px 12px}
+.dashboard-05 .analysis-surface.cool{background:#f1f5fe}
+.dashboard-05 .dash-symbol{width:48px;height:48px;border-radius:50%;background:#ede6fa;display:grid;place-items:center;flex:none;color:#754cc2}
+.dashboard-05 .cool .dash-symbol{background:#e2ebfc;color:#2469b1}
+.dashboard-05 .analysis-surface h3{font-size:16px;margin:0 0 5px;color:#221c39}
+.dashboard-05 .analysis-surface p{font-weight:450;color:#554b6a;font-size:13px}
+.dashboard-05 .assessment-grid{margin:12px 0 0}
+.dashboard-05 .assessment-grid dd{color:#645576}
+.dashboard-05 .dash-note{margin-top:10px;background:#eff3fe;color:#4b537e;border-radius:10px;padding:8px 11px;font-size:12px}
+.dashboard-05 .dash-suggestion{display:flex;align-items:center;gap:12px}
+.dashboard-05 .dash-suggestion>.analysis-surface{flex:1;min-width:0}
+.dashboard-05 .dash-suggestion>.button{gap:7px;flex:none}
+.dashboard-05 .routine-history{margin-top:13px}
+@media(max-width:1100px) and (min-width:721px){
+ 
+ 
+ 
+ 
+ 
+ .dashboard-05 .analysis-card{padding:13px}
+}
+@media(max-width:720px){
+ 
+ 
+ 
+ .dashboard-05{--dash-radius:15px}
+ .dashboard-05-top{margin-bottom:11px}
+ .dashboard-05-top .sb-art{top:0;right:-12px;width:45%;opacity:.74}
+ 
+ 
+ 
+ .dashboard-05 .profile-strip{min-height:86px;padding:10px 11px}
+ .dashboard-05 .profile-strip h2,.dashboard-05 .split-card-title h2{font-size:15px}
+ .dashboard-05 .profile-strip .small-button{font-size:10px;padding:6px}
+ .dashboard-05 .overview{padding:10px 8px}
+ .dashboard-05 .routine-half,.dashboard-05 .routine-half.evening{padding:4px 4px}
+ .dashboard-05 .routine-half h3,.dashboard-05 .routine-half.evening h3{font-size:11px;gap:3px}
+ .dashboard-05 .routine-half h3 .sb-icon{width:14px;height:14px}
+ .dashboard-05 .routine-half h3 small{font-size:8px}
+ .dashboard-05 .routine-thumbs .product-art:not(.placeholder){height:53px;max-height:53px}
+ .dashboard-05 .analysis-grid{grid-template-columns:minmax(0,1fr);gap:9px}
+ .dashboard-05 .analysis-card{padding:11px}
+ .dashboard-05 .dash-card-heading h2{font-size:15px}
+ .dashboard-05 .dash-suggestion{align-items:stretch;flex-direction:column}
+ .dashboard-05 .dash-suggestion>.button{align-self:flex-end}
+}
+/* The shared header is a toolbar by default; the dashboard heading is vertical. */
+
+
+.dashboard-05 .routine-name{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:2.65em}
+.dashboard-05 .routine-thumbs .inline-product{vertical-align:top}
+.dashboard-05 .routine-thumbs .inline-item{align-self:start}
+@media(min-width:721px){
+ 
+ .dashboard-05 .routine-thumbs .product-art{height:90px;max-height:90px;min-height:0}
+ .dashboard-05 .routine-thumbs .product-art:not(.placeholder){height:90px;max-height:90px}
+ .dashboard-05 .overview{padding-bottom:10px}
+}
+@media(max-width:720px){
+ .dashboard-05 .routine-name{font-size:10px}
+}
+
+.dashboard-05 .dashboard-05-heading{position:relative;z-index:2;max-width:69%;margin:0}
+.dashboard-05 .dashboard-05-heading p{margin:0 0 8px;color:#554b72;font-size:13px;line-height:1.55}
+@media(max-width:720px){
+ .dashboard-05 .dashboard-05-heading{max-width:75%}
+ .dashboard-05 .dashboard-05-heading p{font-size:12px}
+}
